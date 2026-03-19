@@ -899,6 +899,30 @@ section { position: relative; overflow: hidden; }
   min-height: 18px;
 }
 
+.manual-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--orange);
+  color: #080706;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  border-radius: 999px;
+  padding: 11px 16px;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.45), 0 0 24px rgba(249,115,22,0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.manual-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(0,0,0,0.5), 0 0 32px rgba(249,115,22,0.55);
+}
+
 /* FOOTER */
 footer {
   padding: 36px 60px;
@@ -933,6 +957,7 @@ footer {
   .modal-overlay { padding: 14px; }
   .modal-card { padding: 22px 18px; border-radius: 14px; }
   .field-row { grid-template-columns: 1fr; }
+  .manual-fab { right: 16px; bottom: 16px; padding: 10px 14px; }
   footer { padding: 28px 24px; flex-direction: column; text-align: center; }
 }
 </style>
@@ -1382,6 +1407,11 @@ footer {
   </div>
   <div class="footer-copy">© 2025 Baseon, Inc. All rights reserved.</div>
 </footer>
+
+<a class="manual-fab" href="Baseon%20%E2%80%94%20User%20Manual.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open User Manual PDF">
+  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 1.8h5l3 3v7.4H3V1.8Z" stroke="#080706" stroke-width="1.2"/><path d="M8 1.8v3h3" stroke="#080706" stroke-width="1.2"/><path d="M4.7 8.8h4.6M4.7 10.6h3.6" stroke="#080706" stroke-width="1.2" stroke-linecap="round"/></svg>
+  User Manual
+</a>
 
 <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
   <div class="modal-card" id="signInModal" role="dialog" aria-modal="true" aria-labelledby="signInTitle">
