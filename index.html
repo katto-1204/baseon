@@ -341,22 +341,21 @@ section { position: relative; overflow: hidden; }
   letter-spacing: 0.01em; display: flex; align-items: center; gap: 6px;
 }
 .mockup-body {
-  padding: 30px 32px 24px;
+  padding: 30px 32px 28px;
   background: linear-gradient(160deg, rgba(249,115,22,0.05) 0%, transparent 50%);
-  display: grid; grid-template-columns: 1fr 260px; gap: 28px;
+  display: flex; flex-direction: column; align-items: center; gap: 18px;
 }
-.mb-left { display: flex; flex-direction: column; gap: 14px; }
+.mb-left { display: flex; flex-direction: column; gap: 14px; max-width: 470px; text-align: center; align-items: center; }
 .mb-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(249,115,22,0.12); border: 1px solid rgba(249,115,22,0.22); border-radius: 4px; padding: 3px 8px; font-size: 0.65rem; font-weight: 600; color: var(--orange); letter-spacing: 0.06em; text-transform: uppercase; width: fit-content; }
 .mb-h { font-size: 1.55rem; font-weight: 800; color: var(--white); line-height: 1.12; letter-spacing: -0.03em; }
 .mb-h span { background: linear-gradient(135deg, #f97316, #fb923c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-.mb-p { font-size: 0.77rem; font-weight: 400; color: var(--gray); line-height: 1.55; max-width: 280px; }
+.mb-p { font-size: 0.77rem; font-weight: 400; color: var(--gray); line-height: 1.55; max-width: 360px; }
 .mb-cta { display: inline-flex; align-items: center; gap: 6px; background: var(--orange); color: #080706; font-weight: 700; font-size: 0.72rem; padding: 8px 18px; border-radius: 6px; width: fit-content; letter-spacing: -0.01em; }
-.mb-stats { display: flex; gap: 20px; }
-.mb-stat-item { }
+.mb-stats { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
 .mb-stat-val { font-size: 1.05rem; font-weight: 800; color: var(--white); letter-spacing: -0.03em; }
 .mb-stat-val span { font-size: 0.6rem; font-weight: 500; color: var(--orange); margin-left: 3px; }
 .mb-stat-label { font-size: 0.63rem; font-weight: 500; color: var(--gray2); margin-top: 1px; }
-.mb-right { display: flex; flex-direction: column; gap: 10px; }
+.mb-right { display: flex; flex-direction: column; gap: 10px; width: min(640px, 100%); }
 .mb-card {
   background: rgba(255,255,255,0.04);
   border: 1px solid rgba(255,255,255,0.06);
@@ -596,6 +595,21 @@ section { position: relative; overflow: hidden; }
 .d-mv { font-size: 1.05rem; font-weight: 800; color: var(--white); letter-spacing: -0.03em; }
 .d-mc { font-size: 0.65rem; font-weight: 600; color: #4ade80; background: rgba(74,222,128,0.1); padding: 2px 7px; border-radius: 4px; }
 .d-mc-dim { font-size: 0.65rem; font-weight: 500; color: var(--gray2); }
+.demo-pro-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.demo-pro-features span {
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: var(--orange);
+  border: 1px solid rgba(249,115,22,0.25);
+  background: rgba(249,115,22,0.08);
+  border-radius: 999px;
+  padding: 4px 10px;
+  letter-spacing: 0.01em;
+}
 
 /* ══════════════════════════════
    TESTIMONIALS + PRICING
@@ -750,6 +764,141 @@ section { position: relative; overflow: hidden; }
 }
 .cta-note { margin-top: 20px; font-size: 0.75rem; color: rgba(138,122,106,0.5); position: relative; z-index: 2; letter-spacing: -0.01em; }
 
+/* AUTH + PAYMENT MODALS */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(8,7,6,0.82);
+  backdrop-filter: blur(10px);
+  z-index: 3000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.modal-overlay.open { display: flex; }
+.modal-card {
+  width: min(470px, 100%);
+  background: linear-gradient(160deg, rgba(249,115,22,0.08) 0%, rgba(255,255,255,0.03) 100%);
+  border: 1px solid rgba(249,115,22,0.2);
+  border-radius: 18px;
+  box-shadow: 0 28px 80px rgba(0,0,0,0.68), 0 0 40px rgba(249,115,22,0.12);
+  padding: 28px 26px;
+  position: relative;
+  display: none;
+}
+.modal-card.open { display: block; }
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.04);
+  color: var(--white);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: none;
+}
+.modal-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 8px;
+}
+.modal-title {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+.modal-sub {
+  font-size: 0.83rem;
+  color: var(--gray);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.field label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--gray);
+  letter-spacing: 0.01em;
+}
+.field input {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.03);
+  color: var(--white);
+  padding: 12px 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.86rem;
+  outline: none;
+}
+.field input::placeholder { color: rgba(138,122,106,0.8); }
+.field input:focus {
+  border-color: rgba(249,115,22,0.45);
+  box-shadow: 0 0 0 3px rgba(249,115,22,0.12);
+}
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.form-note {
+  font-size: 0.72rem;
+  color: var(--gray2);
+  margin-top: 2px;
+  line-height: 1.5;
+}
+.modal-submit {
+  margin-top: 5px;
+  border: none;
+  border-radius: 10px;
+  background: var(--orange);
+  color: #080706;
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-size: 0.86rem;
+  padding: 12px 14px;
+  cursor: none;
+}
+.modal-submit:hover { box-shadow: 0 0 30px rgba(249,115,22,0.45); }
+.modal-switch {
+  margin-top: 14px;
+  font-size: 0.77rem;
+  color: var(--gray);
+}
+.modal-link {
+  background: none;
+  border: none;
+  color: var(--orange);
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  cursor: none;
+}
+.flow-msg {
+  margin-top: 12px;
+  font-size: 0.76rem;
+  color: #4ade80;
+  min-height: 18px;
+}
+
 /* FOOTER */
 footer {
   padding: 36px 60px;
@@ -781,6 +930,9 @@ footer {
   .steps-line { display: none; }
   .demo-content { grid-template-columns: 1fr; }
   .pricing-row { grid-template-columns: 1fr; }
+  .modal-overlay { padding: 14px; }
+  .modal-card { padding: 22px 18px; border-radius: 14px; }
+  .field-row { grid-template-columns: 1fr; }
   footer { padding: 28px 24px; flex-direction: column; text-align: center; }
 }
 </style>
@@ -808,8 +960,8 @@ footer {
     <a href="#">Docs</a>
   </div>
   <div class="nav-right">
-    <a href="#" class="nav-signin">Sign in</a>
-    <a href="#" class="nav-cta">Get started</a>
+    <a href="#" class="nav-signin" id="navSignIn">Sign in</a>
+    <a href="#" class="nav-cta" id="navGetStarted">Get started</a>
   </div>
 </nav>
 
@@ -830,7 +982,7 @@ footer {
       <h1 class="hero-h1">Build pages that<br><em>actually convert</em></h1>
       <p class="hero-sub">Baseon turns your idea into a high-performing landing page in seconds — no code, no friction, just results.</p>
       <div class="hero-actions">
-        <a href="#" class="btn-primary">
+        <a href="#" class="btn-primary" id="heroGetStarted">
           <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M7.5 1.5L13 7.5L7.5 13.5M2 7.5H13" stroke="#080706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>Get Started — Free</span>
         </a>
@@ -868,7 +1020,7 @@ footer {
               </div>
               <div class="mb-h">Ship your SaaS<br><span>10× faster</span></div>
               <div class="mb-p">The AI-powered landing page builder that turns your idea into a converting page in under 10 seconds.</div>
-              <div class="mb-cta">
+              <div class="mb-cta" id="mockupStartBtn">
                 Start building
                 <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5.5 2.5L8 5l-2.5 2.5" stroke="#080706" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </div>
@@ -1011,7 +1163,7 @@ footer {
             <div class="demo-eyebrow">Your landing page</div>
             <div class="demo-heading">Convert visitors into your first 100 users</div>
             <div class="demo-text">A clean, fast, and focused page generated from your idea — ready to share in minutes with zero setup.</div>
-            <div class="demo-action">
+            <div class="demo-action" id="demoWaitlistBtn">
               Join Waitlist
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="#080706" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
@@ -1034,9 +1186,15 @@ footer {
         <div class="demo-content" id="tabPro" style="display:none">
           <div class="demo-left">
             <div class="demo-eyebrow">Pro dashboard</div>
-            <div class="demo-heading">Full analytics, unlimited pages, A/B tests</div>
-            <div class="demo-text">Everything you need to grow fast — real-time metrics, unlimited variants, integrations, and custom domains.</div>
-            <div class="demo-action" style="background:var(--orange)">
+            <div class="demo-heading">Growth cockpit with full control and automation</div>
+            <div class="demo-text">Scale faster with attribution breakdowns, team workspaces, AI copy variants, and deeper analytics built for high-volume launches.</div>
+            <div class="demo-pro-features">
+              <span>Attribution analytics</span>
+              <span>Team workspaces</span>
+              <span>AI copy variants</span>
+              <span>Priority onboarding</span>
+            </div>
+            <div class="demo-action" id="demoUpgradeBtn" style="background:var(--orange)">
               Upgrade to Pro
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="#080706" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
@@ -1053,6 +1211,10 @@ footer {
             <div class="d-metric">
               <div><div class="d-ml">Page variants</div><div class="d-mv">∞</div></div>
               <span class="d-mc">Pro</span>
+            </div>
+            <div class="d-metric">
+              <div><div class="d-ml">Team members</div><div class="d-mv">12</div></div>
+              <span class="d-mc">+4 this week</span>
             </div>
           </div>
         </div>
@@ -1143,13 +1305,13 @@ footer {
           Remove Baseon branding
         </li>
       </ul>
-      <button class="btn-plan btn-plan-free">Start Free</button>
+      <button class="btn-plan btn-plan-free" id="startFreeBtn">Start Free</button>
     </div>
     <div class="price-card pro">
       <div class="pro-badge-pill">Popular</div>
       <div class="price-tier p-pro">Pro</div>
       <div class="price-num"><sup>$</sup>29<sub>/mo</sub></div>
-      <div class="price-tagline">For founders who mean business</div>
+      <div class="price-tagline">For teams scaling acquisition and revenue</div>
       <ul class="price-feats">
         <li>
           <svg class="feat-check on" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9"/><path d="M5.5 9l2.5 2.5L12.5 6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
@@ -1175,8 +1337,16 @@ footer {
           <svg class="feat-check on" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9"/><path d="M5.5 9l2.5 2.5L12.5 6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
           Priority support
         </li>
+        <li>
+          <svg class="feat-check on" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9"/><path d="M5.5 9l2.5 2.5L12.5 6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          Team workspaces & roles
+        </li>
+        <li>
+          <svg class="feat-check on" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9"/><path d="M5.5 9l2.5 2.5L12.5 6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          Advanced source attribution
+        </li>
       </ul>
-      <button class="btn-plan btn-plan-pro">Get Pro</button>
+      <button class="btn-plan btn-plan-pro" id="getProBtn">Get Pro</button>
     </div>
   </div>
 </section>
@@ -1212,6 +1382,90 @@ footer {
   </div>
   <div class="footer-copy">© 2025 Baseon, Inc. All rights reserved.</div>
 </footer>
+
+<div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+  <div class="modal-card" id="signInModal" role="dialog" aria-modal="true" aria-labelledby="signInTitle">
+    <button class="modal-close" type="button" data-close-modal>&times;</button>
+    <div class="modal-eyebrow">Welcome back</div>
+    <h3 class="modal-title" id="signInTitle">Sign in to Baseon</h3>
+    <p class="modal-sub">Continue to your dashboard and manage your pages.</p>
+    <form class="modal-form" id="signInForm">
+      <div class="field">
+        <label for="signinEmail">Email</label>
+        <input id="signinEmail" name="email" type="email" placeholder="you@startup.com" required>
+      </div>
+      <div class="field">
+        <label for="signinPassword">Password</label>
+        <input id="signinPassword" name="password" type="password" placeholder="••••••••" minlength="6" required>
+      </div>
+      <button class="modal-submit" type="submit">Sign in</button>
+      <p class="form-note">By continuing, you agree to Baseon Terms and Privacy Policy.</p>
+      <div class="flow-msg" id="authFlowMsg"></div>
+    </form>
+    <div class="modal-switch">No account yet? <button class="modal-link" type="button" id="openCreateAccount">Create account</button></div>
+  </div>
+
+  <div class="modal-card" id="createAccountModal" role="dialog" aria-modal="true" aria-labelledby="createAccountTitle">
+    <button class="modal-close" type="button" data-close-modal>&times;</button>
+    <div class="modal-eyebrow">New account</div>
+    <h3 class="modal-title" id="createAccountTitle">Create your Baseon account</h3>
+    <p class="modal-sub">Set up your workspace and launch your first page in minutes.</p>
+    <form class="modal-form" id="createAccountForm">
+      <div class="field-row">
+        <div class="field">
+          <label for="createName">Full name</label>
+          <input id="createName" name="name" type="text" placeholder="Alex Founder" required>
+        </div>
+        <div class="field">
+          <label for="createCompany">Company</label>
+          <input id="createCompany" name="company" type="text" placeholder="Driftly">
+        </div>
+      </div>
+      <div class="field">
+        <label for="createEmail">Work email</label>
+        <input id="createEmail" name="email" type="email" placeholder="you@startup.com" required>
+      </div>
+      <div class="field">
+        <label for="createPassword">Password</label>
+        <input id="createPassword" name="password" type="password" placeholder="At least 6 characters" minlength="6" required>
+      </div>
+      <button class="modal-submit" type="submit">Create account</button>
+      <p class="form-note">Your free workspace is created instantly after signup.</p>
+      <div class="flow-msg" id="createFlowMsg"></div>
+    </form>
+    <div class="modal-switch">Already have an account? <button class="modal-link" type="button" id="openSignIn">Sign in</button></div>
+  </div>
+
+  <div class="modal-card" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+    <button class="modal-close" type="button" data-close-modal>&times;</button>
+    <div class="modal-eyebrow">Complete upgrade</div>
+    <h3 class="modal-title" id="paymentTitle">Activate Pro plan</h3>
+    <p class="modal-sub">Enter payment details to unlock unlimited pages, analytics, and A/B testing.</p>
+    <form class="modal-form" id="paymentForm">
+      <div class="field">
+        <label for="cardName">Cardholder name</label>
+        <input id="cardName" name="cardName" type="text" placeholder="Alex Founder" required>
+      </div>
+      <div class="field">
+        <label for="cardNumber">Card number</label>
+        <input id="cardNumber" name="cardNumber" type="text" inputmode="numeric" placeholder="4242 4242 4242 4242" required>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="cardExp">Expiry</label>
+          <input id="cardExp" name="cardExp" type="text" placeholder="MM/YY" required>
+        </div>
+        <div class="field">
+          <label for="cardCvc">CVC</label>
+          <input id="cardCvc" name="cardCvc" type="text" inputmode="numeric" placeholder="123" required>
+        </div>
+      </div>
+      <button class="modal-submit" type="submit">Pay $29 and continue</button>
+      <p class="form-note">Demo payment form only. No real charge is processed.</p>
+      <div class="flow-msg" id="paymentFlowMsg"></div>
+    </form>
+  </div>
+</div>
 
 <script>
 // ── CURSOR ──
@@ -1317,6 +1571,218 @@ const ctaObs = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.5 });
 if (ctaBtn) ctaObs.observe(ctaBtn);
+
+// ── AUTH + PAYMENT FLOW ──
+const modalOverlay = document.getElementById('modalOverlay');
+const signInModal = document.getElementById('signInModal');
+const createAccountModal = document.getElementById('createAccountModal');
+const paymentModal = document.getElementById('paymentModal');
+const authFlowMsg = document.getElementById('authFlowMsg');
+const createFlowMsg = document.getElementById('createFlowMsg');
+const paymentFlowMsg = document.getElementById('paymentFlowMsg');
+let pendingFlow = null;
+
+function getAuthState() {
+  return localStorage.getItem('baseonIsLoggedIn') === 'true';
+}
+
+function setAuthState(isLoggedIn) {
+  localStorage.setItem('baseonIsLoggedIn', isLoggedIn ? 'true' : 'false');
+}
+
+function clearFlowMessages() {
+  authFlowMsg.textContent = '';
+  createFlowMsg.textContent = '';
+  paymentFlowMsg.textContent = '';
+}
+
+function showModal(modalName) {
+  if (!modalOverlay) return;
+  modalOverlay.classList.add('open');
+  modalOverlay.setAttribute('aria-hidden', 'false');
+  signInModal.classList.remove('open');
+  createAccountModal.classList.remove('open');
+  paymentModal.classList.remove('open');
+  clearFlowMessages();
+
+  if (modalName === 'signin') signInModal.classList.add('open');
+  if (modalName === 'create') createAccountModal.classList.add('open');
+  if (modalName === 'payment') paymentModal.classList.add('open');
+}
+
+function closeModals() {
+  if (!modalOverlay) return;
+  modalOverlay.classList.remove('open');
+  modalOverlay.setAttribute('aria-hidden', 'true');
+  signInModal.classList.remove('open');
+  createAccountModal.classList.remove('open');
+  paymentModal.classList.remove('open');
+}
+
+function redirectToDashboard(plan) {
+  const targetPlan = plan || 'free';
+  window.location.href = `dashboard.html?plan=${encodeURIComponent(targetPlan)}`;
+}
+
+function continuePendingFlow() {
+  if (pendingFlow === 'pro') {
+    showModal('payment');
+    return;
+  }
+  redirectToDashboard('free');
+}
+
+function startFreeFlow() {
+  pendingFlow = 'free';
+  if (getAuthState()) {
+    redirectToDashboard('free');
+    return;
+  }
+  authFlowMsg.textContent = 'Sign in to start your free workspace.';
+  showModal('signin');
+}
+
+function startProFlow() {
+  pendingFlow = 'pro';
+  if (getAuthState()) {
+    showModal('payment');
+    return;
+  }
+  authFlowMsg.textContent = 'Sign in first, then complete Pro payment.';
+  showModal('signin');
+}
+
+document.querySelectorAll('[data-close-modal]').forEach(btn => {
+  btn.addEventListener('click', closeModals);
+});
+
+if (modalOverlay) {
+  modalOverlay.addEventListener('click', (event) => {
+    if (event.target === modalOverlay) closeModals();
+  });
+}
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeModals();
+});
+
+const navSignIn = document.getElementById('navSignIn');
+const navGetStarted = document.getElementById('navGetStarted');
+const heroGetStarted = document.getElementById('heroGetStarted');
+const mockupStartBtn = document.getElementById('mockupStartBtn');
+const demoWaitlistBtn = document.getElementById('demoWaitlistBtn');
+const demoUpgradeBtn = document.getElementById('demoUpgradeBtn');
+const startFreeBtn = document.getElementById('startFreeBtn');
+const getProBtn = document.getElementById('getProBtn');
+
+if (navSignIn) {
+  navSignIn.addEventListener('click', (event) => {
+    event.preventDefault();
+    pendingFlow = 'free';
+    showModal('signin');
+  });
+}
+
+if (navGetStarted) {
+  navGetStarted.addEventListener('click', (event) => {
+    event.preventDefault();
+    showModal('create');
+    pendingFlow = 'free';
+  });
+}
+
+if (heroGetStarted) {
+  heroGetStarted.addEventListener('click', (event) => {
+    event.preventDefault();
+    startFreeFlow();
+  });
+}
+
+if (ctaBtn) {
+  ctaBtn.addEventListener('click', (event) => {
+    event.preventDefault();
+    startFreeFlow();
+  });
+}
+
+if (mockupStartBtn) {
+  mockupStartBtn.addEventListener('click', () => {
+    startFreeFlow();
+  });
+}
+
+if (demoWaitlistBtn) {
+  demoWaitlistBtn.addEventListener('click', () => {
+    startFreeFlow();
+  });
+}
+
+if (demoUpgradeBtn) {
+  demoUpgradeBtn.addEventListener('click', () => {
+    startProFlow();
+  });
+}
+
+if (startFreeBtn) {
+  startFreeBtn.addEventListener('click', startFreeFlow);
+}
+
+if (getProBtn) {
+  getProBtn.addEventListener('click', startProFlow);
+}
+
+const openCreateAccount = document.getElementById('openCreateAccount');
+if (openCreateAccount) {
+  openCreateAccount.addEventListener('click', () => {
+    showModal('create');
+  });
+}
+
+const openSignIn = document.getElementById('openSignIn');
+if (openSignIn) {
+  openSignIn.addEventListener('click', () => {
+    showModal('signin');
+  });
+}
+
+const signInForm = document.getElementById('signInForm');
+if (signInForm) {
+  signInForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    setAuthState(true);
+    authFlowMsg.textContent = 'Signed in successfully. Redirecting...';
+    setTimeout(() => {
+      continuePendingFlow();
+    }, 500);
+  });
+}
+
+const createAccountForm = document.getElementById('createAccountForm');
+if (createAccountForm) {
+  createAccountForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    setAuthState(true);
+    createFlowMsg.textContent = 'Account created. Redirecting to your dashboard...';
+    setTimeout(() => {
+      if (pendingFlow === 'pro') {
+        showModal('payment');
+        return;
+      }
+      redirectToDashboard('free');
+    }, 550);
+  });
+}
+
+const paymentForm = document.getElementById('paymentForm');
+if (paymentForm) {
+  paymentForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    paymentFlowMsg.textContent = 'Payment successful. Opening Pro dashboard...';
+    setTimeout(() => {
+      redirectToDashboard('pro');
+    }, 550);
+  });
+}
 
 // ── TAB SWITCH ──
 function switchTab(el, tab) {

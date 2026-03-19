@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" role="img" aria-labelledby="title desc">
+  <title id="title">Baseon User Interaction Flow</title>
+  <desc id="desc">User Input Machine Output flow for Sign in, Free, and Pro upgrade paths based on Norman model stages.</desc>
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d0b09" />
+      <stop offset="100%" stop-color="#080706" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a140f" />
+      <stop offset="100%" stop-color="#0f0d0b" />
+    </linearGradient>
+    <linearGradient id="orangeGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f97316" />
+      <stop offset="100%" stop-color="#fb923c" />
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .title { font: 800 44px Inter, Arial, sans-serif; fill: #f4ede4; }
+      .sub { font: 500 20px Inter, Arial, sans-serif; fill: #b7a896; }
+      .boxTitle { font: 700 28px Inter, Arial, sans-serif; fill: #f4ede4; }
+      .boxText { font: 500 18px Inter, Arial, sans-serif; fill: #c8b9a8; }
+      .pill { font: 700 14px Inter, Arial, sans-serif; fill: #080706; }
+      .legend { font: 600 16px Inter, Arial, sans-serif; fill: #f4ede4; }
+      .small { font: 500 14px Inter, Arial, sans-serif; fill: #8a7a6a; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="980" fill="url(#bgGrad)"/>
+  <circle cx="1400" cy="110" r="220" fill="#f97316" opacity="0.12" filter="url(#softGlow)"/>
+  <circle cx="180" cy="860" r="240" fill="#f97316" opacity="0.10" filter="url(#softGlow)"/>
+
+  <text x="70" y="85" class="title">BASEON USER MANUAL FLOW</text>
+  <text x="70" y="120" class="sub">Norman + ACM aligned interaction: User → Input → Machine Process → Output</text>
+
+  <!-- Row labels -->
+  <rect x="70" y="175" rx="18" ry="18" width="210" height="52" fill="url(#orangeGrad)"/>
+  <text x="106" y="208" class="pill">A) SIGN IN FLOW</text>
+
+  <rect x="70" y="405" rx="18" ry="18" width="220" height="52" fill="url(#orangeGrad)"/>
+  <text x="100" y="438" class="pill">B) START FREE FLOW</text>
+
+  <rect x="70" y="635" rx="18" ry="18" width="220" height="52" fill="url(#orangeGrad)"/>
+  <text x="104" y="668" class="pill">C) GET PRO FLOW</text>
+
+  <!-- Column headings -->
+  <text x="360" y="165" class="legend">USER</text>
+  <text x="645" y="165" class="legend">INPUT</text>
+  <text x="925" y="165" class="legend">MACHINE PROCESS</text>
+  <text x="1290" y="165" class="legend">OUTPUT</text>
+
+  <!-- Sign In row -->
+  <rect x="320" y="185" width="250" height="160" rx="16" fill="url(#cardGrad)" stroke="#3a2d21"/>
+  <text x="345" y="230" class="boxTitle">User Action</text>
+  <text x="345" y="266" class="boxText">Click “Sign in”</text>
+  <text x="345" y="296" class="boxText">from nav/CTA</text>
+
+  <rect x="600" y="185" width="250" height="160" rx="16" fill="url(#cardGrad)" stroke="#3a2d21"/>
+  <text x="625" y="230" class="boxTitle">Input</text>
+  <text x="625" y="266" class="boxText">Email + password</text>
+  <text x="625" y="296" class="boxText">submit form</text>
+
+  <rect x="880" y="185" width="350" height="160" rx="16" fill="url(#cardGrad)" stroke="#6c3d14"/>
+  <text x="905" y="230" class="boxTitle">System Process</text>
+  <text x="905" y="266" class="boxText">Open Sign in modal</text>
+  <text x="905" y="296" class="boxText">Validate required fields</text>
+  <text x="905" y="326" class="boxText">Set logged-in state</text>
+
+  <rect x="1260" y="185" width="250" height="160" rx="16" fill="url(#cardGrad)" stroke="#3a2d21"/>
+  <text x="1285" y="230" class="boxTitle">Output</text>
+  <text x="1285" y="266" class="boxText">Success message</text>
+  <text x="1285" y="296" class="boxText">Redirect dashboard</text>
+
+  <!-- Free row -->
+  <rect x="320" y="415" width="250" height="160" rx="16" fill="url(#cardGrad)" stroke="#3a2d21"/>
+  <text x="345" y="460" class="boxTitle">User Action</text>
+  <text x="345" y="496" class="boxText">Click “Start Free”</text>
+
+  <rect x="600" y="415" width="250" height="160" rx="16" fill="url(#cardGrad)" stroke="#3a2d21"/>
+  <text x="625" y="460" class="boxTitle">Input</text>
+  <text x="625" y="496" class="boxText">Auth data (if needed)</text>
+
+  <rect x="880" y="415" width="350" height="160" rx="16" fill="url(#cardGrad)" stroke="#6c3d14"/>
+  <text x="905" y="460" class="boxTitle">System Process</text>
+  <text x="905" y="496" class="boxText">Check login state</text>
+  <text x="905" y="526" class="boxText">Require Sign in if false</text>
+  <text x="905" y="556" class="boxText">Set plan = free</text>
+
+  <rect x="1260" y="415" width="250" height="160" rx="16" fill="url(#cardGrad)" stroke="#3a2d21"/>
+  <text x="1285" y="460" class="boxTitle">Output</text>
+  <text x="1285" y="496" class="boxText">Open dashboard</text>
+  <text x="1285" y="526" class="boxText">?plan=free</text>
+
+  <!-- Pro row -->
+  <rect x="320" y="645" width="250" height="160" rx="16" fill="url(#cardGrad)" stroke="#3a2d21"/>
+  <text x="345" y="690" class="boxTitle">User Action</text>
+  <text x="345" y="726" class="boxText">Click “Get Pro”</text>
+
+  <rect x="600" y="645" width="250" height="160" rx="16" fill="url(#cardGrad)" stroke="#3a2d21"/>
+  <text x="625" y="690" class="boxTitle">Input</text>
+  <text x="625" y="726" class="boxText">Auth + card details</text>
+
+  <rect x="880" y="645" width="350" height="160" rx="16" fill="url(#cardGrad)" stroke="#6c3d14"/>
+  <text x="905" y="690" class="boxTitle">System Process</text>
+  <text x="905" y="726" class="boxText">Require Sign in first</text>
+  <text x="905" y="756" class="boxText">Open payment modal</text>
+  <text x="905" y="786" class="boxText">Submit and set plan = pro</text>
+
+  <rect x="1260" y="645" width="250" height="160" rx="16" fill="url(#cardGrad)" stroke="#3a2d21"/>
+  <text x="1285" y="690" class="boxTitle">Output</text>
+  <text x="1285" y="726" class="boxText">Open dashboard</text>
+  <text x="1285" y="756" class="boxText">?plan=pro</text>
+
+  <!-- Arrows row 1 -->
+  <line x1="570" y1="265" x2="600" y2="265" stroke="#f97316" stroke-width="4"/>
+  <polygon points="600,265 588,258 588,272" fill="#f97316"/>
+  <line x1="850" y1="265" x2="880" y2="265" stroke="#f97316" stroke-width="4"/>
+  <polygon points="880,265 868,258 868,272" fill="#f97316"/>
+  <line x1="1230" y1="265" x2="1260" y2="265" stroke="#f97316" stroke-width="4"/>
+  <polygon points="1260,265 1248,258 1248,272" fill="#f97316"/>
+
+  <!-- Arrows row 2 -->
+  <line x1="570" y1="495" x2="600" y2="495" stroke="#f97316" stroke-width="4"/>
+  <polygon points="600,495 588,488 588,502" fill="#f97316"/>
+  <line x1="850" y1="495" x2="880" y2="495" stroke="#f97316" stroke-width="4"/>
+  <polygon points="880,495 868,488 868,502" fill="#f97316"/>
+  <line x1="1230" y1="495" x2="1260" y2="495" stroke="#f97316" stroke-width="4"/>
+  <polygon points="1260,495 1248,488 1248,502" fill="#f97316"/>
+
+  <!-- Arrows row 3 -->
+  <line x1="570" y1="725" x2="600" y2="725" stroke="#f97316" stroke-width="4"/>
+  <polygon points="600,725 588,718 588,732" fill="#f97316"/>
+  <line x1="850" y1="725" x2="880" y2="725" stroke="#f97316" stroke-width="4"/>
+  <polygon points="880,725 868,718 868,732" fill="#f97316"/>
+  <line x1="1230" y1="725" x2="1260" y2="725" stroke="#f97316" stroke-width="4"/>
+  <polygon points="1260,725 1248,718 1248,732" fill="#f97316"/>
+
+  <!-- Footer -->
+  <text x="70" y="930" class="small">Norman model checkpoints: Goal → Intention → Action → Execution → Perception → Interpretation → Evaluation</text>
+  <text x="70" y="956" class="small">System covered: Baseon landing page, auth modals, payment modal, and plan-based dashboard.</text>
+</svg>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baseon Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080706;
+  --bg2: #0d0b09;
+  --orange: #f97316;
+  --orange-bright: #fb923c;
+  --white: #f4ede4;
+  --gray: #8a7a6a;
+  --gray2: #5a4e42;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, rgba(249,115,22,0.12), transparent 55%), var(--bg);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+}
+
+nav {
+  height: 68px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(14px);
+  background: rgba(8,7,6,0.75);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 44px;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.nav-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 16px rgba(249,115,22,0.45);
+}
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.plan-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(249,115,22,0.28);
+  background: rgba(249,115,22,0.1);
+  color: var(--orange);
+}
+.btn {
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.03);
+  color: var(--white);
+  border-radius: 9px;
+  padding: 9px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  text-decoration: none;
+}
+.btn.primary {
+  border: none;
+  color: #080706;
+  background: var(--orange);
+}
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 48px 44px 60px;
+}
+.welcome-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 10px;
+}
+h1 {
+  font-size: clamp(2rem, 4.8vw, 3.3rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+h1 span {
+  background: linear-gradient(135deg, var(--orange), var(--orange-bright));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.sub {
+  margin-top: 12px;
+  color: var(--gray);
+  font-size: 0.92rem;
+  max-width: 620px;
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 18px;
+}
+.card-label {
+  color: var(--gray);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 8px;
+}
+.card-val {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.card-val small {
+  font-size: 0.8rem;
+  color: #4ade80;
+  margin-left: 6px;
+}
+
+.panel {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 20px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+.panel h2 {
+  font-size: 1.02rem;
+  margin-bottom: 14px;
+  letter-spacing: -0.02em;
+}
+.task-list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.task {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 11px 12px;
+  background: rgba(255,255,255,0.02);
+  font-size: 0.82rem;
+}
+.status {
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--orange);
+  background: rgba(249,115,22,0.1);
+  border: 1px solid rgba(249,115,22,0.22);
+  border-radius: 100px;
+  padding: 4px 9px;
+  white-space: nowrap;
+}
+.feature-list {
+  list-style: none;
+  display: grid;
+  gap: 9px;
+}
+.feature-list li {
+  font-size: 0.8rem;
+  color: var(--gray);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.02);
+}
+.feature-list li strong {
+  color: var(--white);
+  font-weight: 600;
+}
+.feature-chip {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--orange);
+  background: rgba(249,115,22,0.1);
+  border: 1px solid rgba(249,115,22,0.24);
+  border-radius: 999px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+
+body.pro-mode {
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(249,115,22,0.13), transparent 45%),
+    radial-gradient(ellipse at 80% 90%, rgba(249,115,22,0.1), transparent 45%),
+    var(--bg);
+}
+body.pro-mode .card,
+body.pro-mode .panel,
+body.pro-mode .task,
+body.pro-mode .feature-list li {
+  border-color: rgba(249,115,22,0.22);
+  background: linear-gradient(160deg, rgba(249,115,22,0.08) 0%, rgba(255,255,255,0.03) 100%);
+}
+body.pro-mode .plan-pill {
+  box-shadow: 0 0 24px rgba(249,115,22,0.25);
+}
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+  .layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  nav { padding: 0 18px; }
+  main { padding: 30px 18px 50px; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">
+    <div class="nav-mark">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h4v4H2zM8 2h4v4H8zM2 8h4v4H2zM8 8l2 2-2 2V8z" fill="#080706"/></svg>
+    </div>
+    baseon
+  </div>
+  <div class="nav-actions">
+    <div class="plan-pill" id="planPill">Free</div>
+    <a class="btn" href="index.html">Back to site</a>
+    <button class="btn primary" id="logoutBtn" type="button">Log out</button>
+  </div>
+</nav>
+
+<main>
+  <div class="welcome-row">
+    <div>
+      <div class="eyebrow">Dashboard</div>
+      <h1>Your <span>launch dashboard</span></h1>
+      <p class="sub" id="welcomeText">You are on the Free plan. Build your first pages and start collecting signups.</p>
+    </div>
+  </div>
+
+  <section class="grid">
+    <div class="card">
+      <div class="card-label">Published pages</div>
+      <div class="card-val" id="statPages">3</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Total signups</div>
+      <div class="card-val" id="statSignups">142 <small>+16%</small></div>
+    </div>
+    <div class="card">
+      <div class="card-label">Conversion rate</div>
+      <div class="card-val" id="statConversion">8.7%</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Next best actions</h2>
+    <ul class="task-list" id="taskList">
+      <li class="task"><span>Create your first landing page</span><span class="status">Now</span></li>
+      <li class="task"><span>Connect custom domain</span><span class="status">Soon</span></li>
+      <li class="task"><span>Run your first A/B test</span><span class="status">Pro</span></li>
+    </ul>
+  </section>
+
+  <section class="layout" id="interfaceSection">
+    <div class="panel">
+      <h2 id="leftPanelTitle">Workspace overview</h2>
+      <ul class="feature-list" id="leftFeatureList">
+        <li><strong>Traffic source report</strong><span class="feature-chip">Pro</span></li>
+        <li><strong>Custom domains connected</strong><span class="feature-chip">1/1</span></li>
+        <li><strong>A/B tests running</strong><span class="feature-chip">0</span></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h2 id="rightPanelTitle">Plan capabilities</h2>
+      <ul class="feature-list" id="rightFeatureList">
+        <li><strong>Published pages</strong><span class="feature-chip">3 max</span></li>
+        <li><strong>Analytics depth</strong><span class="feature-chip">Basic</span></li>
+        <li><strong>Team seats</strong><span class="feature-chip">1</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const plan = (params.get('plan') || 'free').toLowerCase() === 'pro' ? 'pro' : 'free';
+
+const planPill = document.getElementById('planPill');
+const welcomeText = document.getElementById('welcomeText');
+const statPages = document.getElementById('statPages');
+const statSignups = document.getElementById('statSignups');
+const statConversion = document.getElementById('statConversion');
+const taskList = document.getElementById('taskList');
+const leftPanelTitle = document.getElementById('leftPanelTitle');
+const leftFeatureList = document.getElementById('leftFeatureList');
+const rightPanelTitle = document.getElementById('rightPanelTitle');
+const rightFeatureList = document.getElementById('rightFeatureList');
+
+if (plan === 'pro') {
+  document.body.classList.add('pro-mode');
+  planPill.textContent = 'Pro';
+  welcomeText.textContent = 'Welcome to Pro. Your interface is upgraded with advanced growth controls, deeper reporting, and team-ready collaboration.';
+  statPages.textContent = '36';
+  statSignups.innerHTML = '1,204 <small>+94 today</small>';
+  statConversion.textContent = '12.4%';
+  taskList.innerHTML = `
+    <li class="task"><span>Publish your next campaign variant</span><span class="status">Now</span></li>
+    <li class="task"><span>Review multi-touch attribution funnel</span><span class="status">Now</span></li>
+    <li class="task"><span>Enable team member access</span><span class="status">Soon</span></li>
+    <li class="task"><span>Turn on automated variant generation</span><span class="status">Soon</span></li>
+  `;
+  leftPanelTitle.textContent = 'Pro growth interface';
+  leftFeatureList.innerHTML = `
+    <li><strong>Attribution dashboard</strong><span class="feature-chip">Live</span></li>
+    <li><strong>Winning variant detection</strong><span class="feature-chip">AI</span></li>
+    <li><strong>Revenue cohort breakdown</strong><span class="feature-chip">Advanced</span></li>
+    <li><strong>Campaign health alerts</strong><span class="feature-chip">On</span></li>
+  `;
+  rightPanelTitle.textContent = 'Pro capabilities';
+  rightFeatureList.innerHTML = `
+    <li><strong>Published pages</strong><span class="feature-chip">Unlimited</span></li>
+    <li><strong>Analytics depth</strong><span class="feature-chip">Full suite</span></li>
+    <li><strong>Team seats</strong><span class="feature-chip">12 active</span></li>
+    <li><strong>Integrations</strong><span class="feature-chip">Zapier + API</span></li>
+  `;
+}
+
+localStorage.setItem('baseonIsLoggedIn', 'true');
+
+const logoutBtn = document.getElementById('logoutBtn');
+logoutBtn.addEventListener('click', () => {
+  localStorage.setItem('baseonIsLoggedIn', 'false');
+  window.location.href = 'index.html';
+});
+</script>
+</body>
+</html>
