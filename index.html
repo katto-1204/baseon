@@ -16,8 +16,8 @@
   --orange-glow: rgba(249,115,22,0.22);
   --orange-glow2: rgba(249,115,22,0.07);
   --white: #f4ede4;
-  --gray: #8a7a6a;
-  --gray2: #5a4e42;
+  --gray: #a39485;
+  --gray2: #6b5d50;
   --card-bg: rgba(255,255,255,0.032);
   --card-border: rgba(249,115,22,0.1);
   --card-hover: rgba(249,115,22,0.32);
@@ -31,7 +31,6 @@ body {
   font-family: 'Inter', sans-serif;
   font-weight: 400;
   overflow-x: hidden;
-  cursor: none;
 }
 
 /* ── NOISE OVERLAY ── */
@@ -40,7 +39,7 @@ body::before {
   position: fixed; inset: 0;
   z-index: 9990;
   pointer-events: none;
-  opacity: 0.032;
+  opacity: 0.02;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 180px 180px;
 }
@@ -52,7 +51,6 @@ body::before {
   background: var(--orange);
   border-radius: 50%;
   pointer-events: none; z-index: 9999;
-  mix-blend-mode: screen;
 }
 #cursor-ring {
   position: fixed; top: 0; left: 0;
@@ -75,10 +73,10 @@ nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 200;
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 60px;
-  height: 68px;
-  border-bottom: 1px solid rgba(255,255,255,0.042);
-  background: rgba(8,7,6,0.82);
-  backdrop-filter: blur(24px) saturate(1.5);
+  height: 72px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  background: rgba(8,7,6,0.88);
+  backdrop-filter: blur(32px) saturate(1.8);
 }
 .nav-logo {
   font-size: 1.25rem; font-weight: 800;
@@ -95,12 +93,14 @@ nav {
 }
 .nav-links { display: flex; gap: 32px; }
 .nav-links a {
-  font-size: 0.82rem; font-weight: 500;
+  font-size: 0.85rem; font-weight: 600;
   color: var(--gray); text-decoration: none;
   letter-spacing: -0.01em;
-  transition: color 0.2s;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
 }
-.nav-links a:hover { color: var(--white); }
+.nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.05); }
 .nav-right { display: flex; align-items: center; gap: 12px; }
 .nav-signin {
   font-size: 0.82rem; font-weight: 500;
@@ -127,7 +127,57 @@ nav {
   transform: translateY(-1px);
 }
 
-section { position: relative; overflow: hidden; }
+/* ── SCROLL PROGRESS ── */
+#scrollProgress {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: var(--orange); z-index: 1000;
+  width: 0%; transition: width 0.1s ease;
+  box-shadow: 0 0 10px var(--orange);
+}
+
+/* ── KEYBOARD FOCUS ── */
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+}
+
+/* ── REVEAL ANIMATION ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── FAQ ACCORDION ── */
+#faq { padding: 120px 60px; background: #080706; }
+.faq-container { max-width: 800px; margin: 0 auto; }
+.faq-item { border-bottom: 1px solid rgba(255,255,255,0.08); }
+.faq-trigger {
+  width: 100%; padding: 24px 0; display: flex; justify-content: space-between; align-items: center;
+  background: none; border: none; color: var(--white); font-size: 1.1rem; font-weight: 600;
+  text-align: left; cursor: pointer; transition: color 0.2s;
+}
+.faq-trigger:hover { color: var(--orange); }
+.faq-content { height: 0; overflow: hidden; transition: height 0.3s ease-out; color: var(--gray); font-size: 0.95rem; line-height: 1.6; }
+.faq-inner { padding-bottom: 24px; }
+.faq-icon { transition: transform 0.3s; }
+.faq-item.active .faq-icon { transform: rotate(45deg); }
+.faq-item.active .faq-content { height: auto; }
+
+/* ── SKELETON SHIMMER ── */
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
 
 /* ══════════════════════════════
    HERO
@@ -245,7 +295,7 @@ section { position: relative; overflow: hidden; }
   letter-spacing: -0.02em;
   background: var(--orange); color: #080706;
   padding: 14px 32px; border-radius: 9px;
-  text-decoration: none; border: none; cursor: none;
+  text-decoration: none; border: none;
   position: relative; overflow: hidden;
   transition: box-shadow 0.3s, transform 0.15s;
   display: flex; align-items: center; gap: 8px;
@@ -269,7 +319,7 @@ section { position: relative; overflow: hidden; }
   color: var(--white);
   padding: 13px 28px; border-radius: 9px;
   border: 1px solid rgba(255,255,255,0.1);
-  text-decoration: none; cursor: none;
+  text-decoration: none;
   transition: border-color 0.25s, background 0.25s, transform 0.15s;
   display: flex; align-items: center; gap: 8px;
 }
@@ -366,6 +416,17 @@ section { position: relative; overflow: hidden; }
 .mb-card-bar { margin-top: 7px; height: 4px; background: rgba(255,255,255,0.07); border-radius: 2px; overflow: hidden; }
 .mb-card-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--orange), #fb923c); }
 .mb-card-ch { font-size: 0.63rem; font-weight: 500; color: #4ade80; margin-top: 4px; }
+/* ── SKELETON SHIMMER ── */
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
 .mockup-glow-base {
   position: absolute; bottom: -60px; left: 50%; transform: translateX(-50%);
   width: 65%; height: 90px;
@@ -428,7 +489,7 @@ section { position: relative; overflow: hidden; }
   max-width: 1100px; margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
+  gap: 20px;
 }
 .val-card {
   background: var(--card-bg);
@@ -658,22 +719,22 @@ section { position: relative; overflow: hidden; }
 .price-card {
   background: rgba(255,255,255,0.03);
   border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 18px; padding: 36px 32px;
-  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  border-radius: 18px; padding: 40px 36px;
+  transition: transform 0.4s cubic-bezier(.2,.8,.3,1), box-shadow 0.4s, border-color 0.4s;
   opacity: 0; transform: translateY(28px); position: relative; overflow: hidden;
 }
 .price-card.visible { opacity: 1; transform: translateY(0); transition: opacity 0.65s ease, transform 0.65s ease, border-color 0.3s, box-shadow 0.3s; }
 .price-card:hover { transform: translateY(-6px) !important; }
 .price-card.pro {
-  border-color: rgba(249,115,22,0.28);
-  background: linear-gradient(160deg, rgba(249,115,22,0.09) 0%, rgba(255,255,255,0.025) 100%);
-  animation: proPulse 4s ease-in-out infinite;
+  border-color: var(--orange);
+  background: linear-gradient(160deg, rgba(249,115,22,0.12) 0%, rgba(255,255,255,0.03) 100%);
+  box-shadow: 0 0 40px rgba(249,115,22,0.15);
+  transform: scale(1.02);
+  z-index: 2;
 }
-@keyframes proPulse {
-  0%,100% { box-shadow: 0 0 0 0 rgba(249,115,22,0), 0 0 30px rgba(249,115,22,0.07); }
-  50% { box-shadow: 0 0 0 0 rgba(249,115,22,0), 0 0 55px rgba(249,115,22,0.18); }
+.price-card.pro:hover {
+  box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 60px rgba(249,115,22,0.3) !important;
 }
-.price-card.pro:hover { box-shadow: 0 24px 64px rgba(0,0,0,0.5), 0 0 48px rgba(249,115,22,0.22) !important; }
 .pro-badge-pill {
   position: absolute; top: 16px; right: 16px;
   background: var(--orange); color: #080706;
@@ -710,11 +771,41 @@ section { position: relative; overflow: hidden; }
 .btn-plan-pro:hover { box-shadow: 0 0 40px rgba(249,115,22,0.55); transform: translateY(-1px); }
 
 /* ══════════════════════════════
+/* ══════════════════════════════
+   FOOTER
+   ══════════════════════════════ */
+footer {
+  padding: 100px 60px 40px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  background: #080706;
+  position: relative; z-index: 2;
+}
+.footer-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px;
+}
+.footer-col h4 { font-size: 0.85rem; font-weight: 700; color: var(--white); margin-bottom: 20px; letter-spacing: 0.05em; text-transform: uppercase; }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 12px; }
+.footer-col a { font-size: 0.85rem; color: var(--gray); text-decoration: none; transition: color 0.2s; }
+.footer-col a:hover { color: var(--orange); }
+.footer-bottom {
+  max-width: 1100px; margin: 80px auto 0; padding-top: 30px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.78rem; color: var(--gray2);
+}
+
+/* ══════════════════════════════
    FINAL CTA
-══════════════════════════════ */
+   ══════════════════════════════ */
 #cta-final {
   padding: 160px 60px;
-  text-align: center; position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
 }
 .cta-bg-glow {
   position: absolute; inset: 0;
@@ -990,8 +1081,9 @@ footer {
   </div>
 </nav>
 
+<!-- aside from the fact that the content feels empty, i dont understand the flow -->
 <!-- ══ HERO ══ -->
-<section id="hero">
+<section id="hero" class="reveal">
   <div class="hero-aurora" id="heroAurora"></div>
   <div class="hero-grid"></div>
   <div class="orb orb-1"></div>
@@ -1037,7 +1129,7 @@ footer {
               baseon.app/p/my-launch
             </div>
           </div>
-          <div class="mockup-body">
+          <div class="mockup-body shimmer">
             <div class="mb-left">
               <div class="mb-tag">
                 <svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3" fill="var(--orange)"/></svg>
@@ -1093,7 +1185,7 @@ footer {
 </section>
 
 <!-- ══ TRUST ══ -->
-<section id="trust">
+<section id="trust" class="reveal">
   <div class="trust-inner">
     <span class="trust-label">Trusted by founders at</span>
     <div class="trust-sep"></div>
@@ -1110,7 +1202,7 @@ footer {
 </section>
 
 <!-- ══ VALUE CARDS ══ -->
-<section id="value">
+<section id="value" class="reveal">
   <div class="section-eyebrow">Why Baseon</div>
   <h2 class="section-title">Everything you need<br>to <span>launch fast</span></h2>
   <div class="cards-grid">
@@ -1146,7 +1238,7 @@ footer {
 </section>
 
 <!-- ══ PROCESS ══ -->
-<section id="process">
+<section id="process" class="reveal">
   <div class="section-eyebrow">How it works</div>
   <h2 class="section-title">From idea to <span>live</span><br>in 3 steps</h2>
   <div class="steps-container">
@@ -1172,7 +1264,7 @@ footer {
 </section>
 
 <!-- ══ DEMO ══ -->
-<section id="demo">
+<section id="demo" class="reveal">
   <div class="section-eyebrow">Live Preview</div>
   <h2 class="section-title">See <span>exactly</span> what you get</h2>
   <div class="demo-wrap" id="demoWrap">
@@ -1249,7 +1341,7 @@ footer {
 </section>
 
 <!-- ══ SOCIAL + PRICING ══ -->
-<section id="social">
+<section id="social" class="reveal">
   <div class="section-eyebrow">Social Proof</div>
   <h2 class="section-title">Founders <span>love</span> Baseon</h2>
   <div class="testimonials">
@@ -1376,8 +1468,28 @@ footer {
   </div>
 </section>
 
+<!-- ══ FAQ ══ -->
+<section id="faq" class="reveal">
+  <div class="section-eyebrow">FAQ</div>
+  <h2 class="section-title">Common <span>questions</span></h2>
+  <div class="faq-container">
+    <div class="faq-item">
+      <button class="faq-trigger"><span>How fast can I launch?</span> <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="faq-content"><div class="faq-inner">Most users launch their first page in under 30 minutes using our pre-built components and optimized workflow.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-trigger"><span>Is it SEO optimized?</span> <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="faq-content"><div class="faq-inner">Yes, every Baseon page is built with semantic HTML and lightning-fast loading speeds to ensure you rank higher.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-trigger"><span>Can I export the code?</span> <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="faq-content"><div class="faq-inner">Pro users get full access to clean, production-ready code exports that can be hosted anywhere.</div></div>
+    </div>
+  </div>
+</section>
+
 <!-- ══ FINAL CTA ══ -->
-<section id="cta-final">
+<section id="cta-final" class="reveal">
   <div class="cta-bg-glow" id="ctaBg"></div>
   <div class="cta-ring"></div>
   <div class="cta-ring-2"></div>
@@ -1467,6 +1579,7 @@ footer {
   </div>
 
   <div class="modal-card" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+    <!-- aside from the fact that the content feels empty, i dont understand the flow -->
     <button class="modal-close" type="button" data-close-modal>&times;</button>
     <div class="modal-eyebrow">Complete upgrade</div>
     <h3 class="modal-title" id="paymentTitle">Activate Pro plan</h3>
@@ -1495,6 +1608,56 @@ footer {
       <div class="flow-msg" id="paymentFlowMsg"></div>
     </form>
   </div>
+</div>
+
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="nav-logo" style="margin-bottom: 20px;">
+        <div class="nav-logo-mark">B</div>
+        Baseon
+      </div>
+      <p style="font-size: 0.82rem; color: var(--gray); line-height: 1.6; max-width: 240px;">
+        Empowering creators to build high-performance landing pages that convert visitors into customers.
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#demo">Live Demo</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Stay Updated</h4>
+      <p style="font-size: 0.75rem; color: var(--gray2); margin-bottom: 12px;">Get the latest conversion tips.</p>
+      <div style="display: flex; gap: 8px;">
+        <input type="email" placeholder="email@example.com" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 8px 12px; color: var(--white); font-size: 0.8rem; flex: 1;">
+        <button style="background: var(--orange); border: none; border-radius: 6px; padding: 0 16px; font-weight: 700; font-size: 0.8rem; cursor: pointer;">Join</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>&copy; 2026 Baseon Inc. All rights reserved.</div>
+    <div style="display: flex; gap: 20px;">
+      <a href="#" style="color: inherit; text-decoration: none;">Twitter</a>
+      <a href="#" style="color: inherit; text-decoration: none;">LinkedIn</a>
+      <a href="#" style="color: inherit; text-decoration: none;">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<div id="backToTop" style="position:fixed; bottom:85px; right:30px; width:44px; height:44px; background:var(--orange); border-radius:50%; display:none; align-items:center; justify-content:center; cursor:pointer; z-index:2000; box-shadow:0 4px 20px rgba(0,0,0,0.4); border:none; transition: transform 0.2s, opacity 0.2s;">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#080706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
 </div>
 
 <script>
@@ -1822,6 +1985,27 @@ function switchTab(el, tab) {
   document.getElementById('tabPro').style.display  = tab==='pro'  ? 'grid' : 'none';
 }
 
+// ── BACK TO TOP ──
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 1000) {
+    backToTop.style.display = 'flex';
+  } else {
+    backToTop.style.display = 'none';
+  }
+});
+if (backToTop) {
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  backToTop.addEventListener('mouseenter', () => {
+    backToTop.style.transform = 'scale(1.1) translateY(-2px)';
+  });
+  backToTop.addEventListener('mouseleave', () => {
+    backToTop.style.transform = 'scale(1)';
+  });
+}
+
 // ── FLOATING PARTICLES ──
 const hero = document.getElementById('hero');
 for (let i = 0; i < 22; i++) {
@@ -1848,6 +2032,36 @@ ps.textContent = `@keyframes floatPt {
   to   { transform: translateY(-${20+Math.random()*40}px) translateX(${Math.random()*20-10}px) scale(1.2); opacity: 0.8; }
 }`;
 document.head.appendChild(ps);
+// ── REVEAL OBSERVER ──
+const observerOptions = { threshold: 0.15 };
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+    }
+  });
+}, observerOptions);
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ── CONFETTI ──
+function launchConfetti() {
+  const ps = document.createElement('style');
+  ps.innerHTML = `
+    .confetti { position:fixed; width:10px; height:10px; background:var(--orange); top:-10px; z-index:4000; pointer-events:none; }
+    @keyframes fall { to { transform: translateY(100vh) rotate(360deg); opacity:0; } }
+  `;
+  document.head.appendChild(ps);
+  for(let i=0; i<40; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.backgroundColor = ['#f97316', '#fb923c', '#fdba74'][Math.floor(Math.random()*3)];
+    c.style.animation = `fall ${Math.random()*3+2}s linear forwards`;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+}
+document.querySelector('#footer button').addEventListener('click', launchConfetti);
 </script>
 </body>
 </html>
